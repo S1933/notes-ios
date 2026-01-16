@@ -1,0 +1,20 @@
+# Xcode
+#
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.xcuserstate
+project.xcworkspace/xcuserdata/
+*.bundle
+
+# macOS
+#
+.DS_Store
+*.swp
+*~.nib
+
+# Swift Package Manager
+#
+.build/
+.swiftpm/

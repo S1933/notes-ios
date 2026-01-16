@@ -9,10 +9,32 @@ import Foundation
 import SwiftData
 
 @Model
-final class Item {
+final class Note {
+    var title: String
+    var content: String
+    var timestamp: Date
+    @Relationship(deleteRule: .cascade) var items: [ChecklistItem] = []
+    
+    init(title: String = "", content: String = "", timestamp: Date = Date()) {
+        self.title = title
+        self.content = content
+        self.timestamp = timestamp
+    }
+}
+
+@Model
+final class ChecklistItem {
+    var uuid: UUID
+    var content: String
+    var isChecked: Bool
+    var isCheckbox: Bool = true
     var timestamp: Date
     
-    init(timestamp: Date) {
-        self.timestamp = timestamp
+    init(content: String = "", isChecked: Bool = false, isCheckbox: Bool = true) {
+        self.uuid = UUID()
+        self.content = content
+        self.isChecked = isChecked
+        self.isCheckbox = isCheckbox
+        self.timestamp = Date()
     }
 }
